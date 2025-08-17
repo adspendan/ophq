@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OperatorHQ AI — Book a Strategy Call</title>
+  <meta name="description" content="Owner-controlled AI systems for your business. One CTA: book a strategy call and leave with a 30–90 day Operator plan." />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0f1115" />
+  <meta property="og:title" content="OperatorHQ AI — Book a Strategy Call" />
+  <meta property="og:description" content="Owner-controlled AI systems for your business. One CTA: book a strategy call and leave with a 30–90 day Operator plan." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OperatorHQ AI" />
+  <style>
+    /* =========================
+       Tokens
+       ========================= */
+    :root{
+      --bg:#0f1115; --panel:#12141b; --panel2:#0b0d13; --text:#E5E7EB; --muted:#A5ACB8; --line:#222638;
+      --brand:#C1FF72; --brand2:#8FD3FF; --radius:16px; --shadow:0 8px 30px rgba(0,0,0,.35); --maxw:1120px;
+    }
+    *, *::before, *::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: var(--bg);
+      color:var(--text); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale}
+    a{color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent}
+    .container{max-width:var(--maxw); margin-inline:auto; padding:0 20px}
+
+    /* ========================= Nav ========================= */
+    .nav{position:sticky; top:0; z-index:10; backdrop-filter:saturate(1.1) blur(8px); background:rgba(15,17,21,.65); border-bottom:1px solid var(--line)}
+    .nav-wrap{display:flex; align-items:center; justify-content:space-between; height:64px}
+    .logo{display:flex; align-items:center; gap:10px; font-weight:700}
+    .badge{width:10px;height:10px;border-radius:999px; background:linear-gradient(90deg, var(--brand), var(--brand2)); box-shadow:0 0 16px rgba(193,255,114,.6), 0 0 24px rgba(143,211,255,.4)}
+
+    /* ========================= Buttons ========================= */
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:14px 18px; border-radius:12px; border:1px solid var(--line); font-weight:700; background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); cursor:pointer; min-height:44px; touch-action:manipulation}
+    .btn:hover{transform:translateY(-1px); box-shadow:var(--shadow)}
+    .btn:active{transform:translateY(0)}
+    .btn-primary{border:0; color:#0b0f17; background:linear-gradient(90deg, var(--brand), var(--brand2));}
+
+    /* ========================= Layout ========================= */
+    .section{padding:52px 0}
+    h1{font-size:clamp(28px,4vw,54px); line-height:1.1; margin:10px 0 16px}
+    h2{font-size:28px; margin:0 0 10px}
+    .lead{font-size:clamp(16px,2vw,20px); color:var(--muted); max-width:56ch}
+    .grid-2{display:grid; grid-template-columns:1.1fr .9fr; gap:24px}
+    .grid-3{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px}
+    .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px}
+
+    /* ========================= Bits ========================= */
+    .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.3px; text-transform:uppercase; color:var(--muted)}
+    .spark{width:8px;height:8px;border-radius:50%; background:var(--brand); box-shadow:0 0 16px rgba(193,255,114,.8)}
+    .list{display:grid; gap:8px; padding-left:0; list-style:none}
+    .check{width:18px;height:18px;border:1px solid var(--brand); border-radius:6px; display:inline-flex; align-items:center; justify-content:center; margin-right:8px}
+    .pillrow{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+    .pill{height:28px; padding:0 12px; border-radius:999px; border:1px dashed #2a2f47; color:var(--muted); display:flex; align-items:center; font-size:12px}
+    .metrics{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px}
+    .metric{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px}
+    .metric .k{font-size:20px; font-weight:800}
+    .metric .l{color:var(--muted); font-size:12px}
+
+    /* ========================= FAQ (details) ========================= */
+    details{border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:var(--panel);}
+    details + details{margin-top:10px}
+    summary{cursor:pointer; font-weight:700; outline:none}
+    summary::-webkit-details-marker{display:none}
+
+    /* ========================= Footer & sticky ========================= */
+    .footer{border-top:1px solid var(--line); color:var(--muted); font-size:12px; padding:22px 0 40px}
+    .cta-band{display:none !important;}
+    /* removed sticky cta overlay */
+    /* removed sticky cta row */
+
+    /* ========================= Accessibility ========================= */
+    :focus-visible{outline:2px solid var(--brand2); outline-offset:2px; border-radius:10px}
+
+    /* ========================= Responsive ========================= */
+    /* Large tablets and down */
+    @media (max-width: 960px){
+      .nav-wrap{height:60px}
+      .grid-2{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:repeat(2, minmax(0,1fr))}
+      .metrics{grid-template-columns:repeat(2, minmax(0,1fr))}
+      .section{padding:40px 0}
+    }
+    /* Phones */
+    @media (max-width: 640px){
+      .container{padding:0 16px}
+      .card{padding:16px}
+      .btn{width:100%}
+      .nav .btn{width:auto} /* keep header CTA inline */
+      h1{line-height:1.15}
+      .pillrow{gap:8px}
+    }
+    /* Desktop only: hide sticky CTA */
+    @media (min-width: 961px){ .cta-band{display:none} }
+
+    /* Motion sensitive users */
+    @media (prefers-reduced-motion: reduce){
+      .btn:hover{transform:none; box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================= NAV ========================= -->
+  <header class="nav">
+    <div class="container nav-wrap">
+      <div class="logo"><span class="badge" aria-hidden="true"></span> OperatorHQ AI</div>
+      <a class="btn btn-primary" href="https://form.typeform.com/to/k78KP734" target="_blank" rel="noopener" aria-label="Book a call">Book a Call</a>
+    </div>
+  </header>
+
+  <!-- ========================= HERO ========================= -->
+  <section class="section container">
+    <div class="grid-2">
+      <div>
+        <span class="eyebrow"><span class="spark" aria-hidden="true"></span> Growth without the guesswork</span>
+        <h1>Owner-controlled AI that runs your workflows.</h1>
+        <p class="lead">We build your on‑prem or hybrid Operator: automate intake, follow‑ups, reporting, and decisions. Book a call to get a 30–90 day plan.</p>
+        <div style="margin-top:16px"><a class="btn btn-primary" href="https://form.typeform.com/to/k78KP734" target="_blank" rel="noopener" aria-label="Book a call">Book a Call</a></div>
+        <div class="pillrow" style="margin-top:16px">
+          <span class="pill">$100k–$50M revenue teams</span>
+          <span class="pill">Privacy-first builds</span>
+          <span class="pill">Operator on Mac Studio</span>
+        </div>
+      </div>
+      <aside class="card" aria-label="What you’ll leave with">
+        <h3 style="margin:0 0 6px">What you’ll leave with</h3>
+        <ul class="list">
+          <li><span class="check">✓</span> A tailored 30–90 day plan (workflows, integrations, milestones)</li>
+          <li><span class="check">✓</span> Operator roadmap (what to automate first)</li>
+          <li><span class="check">✓</span> Implementation timeline and pilot scope</li>
+          <li><span class="check">✓</span> Clear next steps—pilot or rollout</li>
+        </ul>
+        <div style="margin-top:12px"><a class="btn btn-primary" href="https://form.typeform.com/to/k78KP734" target="_blank" rel="noopener" aria-label="Book a call">Book a Call</a></div>
+        <p style="color:#8b93a7; font-size:12px; margin:8px 0 0">No pressure. If we’re not a fit, you’ll still leave with a useful plan.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ========================= WHY OPERATORHQ ========================= -->
+  <section class="section container">
+    <h2>Why this works</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3 style="margin:0 0 6px">Workflow‑first design</h3>
+        <p style="color:var(--muted); margin:8px 0 16px">Simple flows, clear handoffs, zero fluff. We automate the highest‑leverage steps first.</p>
+        <ul class="list"><li><span class="check">✓</span> Map → automate → measure</li><li><span class="check">✓</span> Human-in-the-loop where it matters</li><li><span class="check">✓</span> Ship in weeks, not quarters</li></ul>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Owner‑controlled AI</h3>
+        <p style="color:var(--muted); margin:8px 0 16px">Run local or hybrid. Automate intake, follow‑ups, and reporting without renting your data to the cloud.</p>
+        <ul class="list"><li><span class="check">✓</span> Private by design</li><li><span class="check">✓</span> Works with your stack</li><li><span class="check">✓</span> Flexible model choices</li></ul>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Numbers over noise</h3>
+        <p style="color:var(--muted); margin:8px 0 16px">Dashboards that make decisions easy: signal up, waste down. You’ll always know what to do next.</p>
+        <ul class="list"><li><span class="check">✓</span> KPI clarity</li><li><span class="check">✓</span> Actionable insights</li><li><span class="check">✓</span> Repeatable playbooks</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= 30–90 DAY PATH ========================= -->
+  <section class="section container">
+    <h2>Our 30–90 day path</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3 style="margin:0">01 — Audit</h3>
+        <p style="color:var(--muted)">Week 1</p>
+        <p>We study your ops, data, and tools. Find the obvious wins and the hidden ones.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0">02 — Plan</h3>
+        <p style="color:var(--muted)">Week 2</p>
+        <p>Define workflows, integrations, and the Operator automations that free your team first.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0">03 — Pilot</h3>
+        <p style="color:var(--muted)">Weeks 3–12</p>
+        <p>Ship the Operator. Measure, iterate, scale.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= WHAT WE BUILD ========================= -->
+  <section class="section container">
+    <h2>What we build</h2>
+    <div class="grid-2" style="grid-template-columns:1fr 1fr">
+      <div class="card">
+        <h3 style="margin:0 0 6px">Operators & Automations</h3>
+        <ul class="list">
+          <li><span class="check">✓</span> Intake, triage, and follow‑ups</li>
+          <li><span class="check">✓</span> Scheduling, reminders, routing</li>
+          <li><span class="check">✓</span> Reporting and daily briefs</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Data & Dashboards</h3>
+        <ul class="list">
+          <li><span class="check">✓</span> Private on‑prem or hybrid</li>
+          <li><span class="check">✓</span> Integrates with your tools</li>
+          <li><span class="check">✓</span> Role‑based views and alerts</li>
+        </ul>
+        <p style="color:#8b93a7; font-size:12px; margin:8px 0 0"><strong>Optional:</strong> If you also choose our ad services, you’ll unlock the proprietary <em>Advertising HQ</em> on your dashboard.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= EXAMPLES ========================= -->
+  <section class="section container" id="examples">
+    <h2>Example niches & HQ+ modules</h2>
+    <p style="color:var(--muted); margin:0 0 16px">Modular building blocks. Start with an HQ, add HQ+ modules as needed.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3 style="margin:0 0 6px">Dental Practice</h3>
+        <ul class="list">
+          <li><span class="check">✓</span> New‑patient intake & insurance eligibility</li>
+          <li><span class="check">✓</span> Hygiene recall & no‑show recovery</li>
+          <li><span class="check">✓</span> Treatment‑plan follow‑ups & financing prompts</li>
+        </ul>
+        <p style="color:#8b93a7; font-size:12px; margin-top:8px">Designed to support HIPAA‑compliant workflows.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Roofing / Contractors</h3>
+        <ul class="list">
+          <li><span class="check">✓</span> Photo → line‑item AI estimator</li>
+          <li><span class="check">✓</span> Crew scheduling & job‑site photo timeline</li>
+          <li><span class="check">✓</span> Material POs & delivery tracking</li>
+        </ul>
+        <p style="color:#8b93a7; font-size:12px; margin-top:8px">Optional: connects to measurement tools you license (e.g., EagleView/Hover).</p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Medical Clinic</h3>
+        <ul class="list">
+          <li><span class="check">✓</span> Intake triage & eligibility verification</li>
+          <li><span class="check">✓</span> Waitlist routing & reminders</li>
+          <li><span class="check">✓</span> Daily provider briefs & handoffs</li>
+        </ul>
+        <p style="color:#8b93a7; font-size:12px; margin-top:8px">Privacy‑first. PHI stays under your control.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">E‑commerce</h3>
+        <ul class="list">
+          <li><span class="check">✓</span> Post‑purchase flows & VIP escalation</li>
+          <li><span class="check">✓</span> RMA/returns assistant</li>
+          <li><span class="check">✓</span> Inventory alerts & daily revenue briefs</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Creator / Coach</h3>
+        <ul class="list">
+          <li><span class="check">✓</span> Lead qualification & calendar routing</li>
+          <li><span class="check">✓</span> Content brief generator</li>
+          <li><span class="check">✓</span> Community DM/email follow‑ups</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Local Services (HVAC, Plumbing)</h3>
+        <ul class="list">
+          <li><span class="check">✓</span> Call capture → job ticket</li>
+          <li><span class="check">✓</span> Route optimization & tech dispatch</li>
+          <li><span class="check">✓</span> Estimate → invoice handoff</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+        <div>
+          <strong>Top HQ+ modules (popular add‑ons)</strong>
+          <p style="color:var(--muted); margin:6px 0 0; font-size:14px">Pick what moves the metric this quarter.</p>
+        </div>
+        <a class="btn btn-primary" href="https://form.typeform.com/to/k78KP734" target="_blank" rel="noopener">Book a Call</a>
+      </div>
+      <div class="pillrow" style="margin-top:12px">
+        <span class="pill">Voice AI receptionist / setter</span>
+        <span class="pill">Lead & inbox triage</span>
+        <span class="pill">Scheduling + reminders</span>
+        <span class="pill">Photo‑based estimator</span>
+        <span class="pill">Job‑site timeline</span>
+        <span class="pill">POs & supplier tracking</span>
+        <span class="pill">Daily exec brief</span>
+        <span class="pill">Compliance guardrails</span>
+        <span class="pill">Role‑based dashboards</span>
+        <span class="pill">Knowledge base agent</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= PRICING ========================= -->
+  <section class="section container" id="pricing">
+    <h2>Packages & pricing</h2>
+    <p style="color:var(--muted); margin:0 0 16px">Pick your starting point. <strong>Foundation includes the hardware + Operator OS</strong>. HQs are purchased separately from the Marketplace.</p>
+
+    <div class="grid-2">
+      <article class="card" aria-label="Foundation — Operator OS + Mac Studio">
+        <h3 style="margin:0 0 6px">Foundation — Operator OS + Mac Studio</h3>
+        <p style="color:var(--muted); margin:8px 0 12px">Your secure, owner‑controlled base system. Ready for any HQ.</p>
+        <ul class="list">
+          <li><span class="check">✓</span> <strong>Mac Studio (included)</strong> configured for your org</li>
+          <li><span class="check">✓</span> Operator OS installed & secured (local LLM runtime)</li>
+          <li><span class="check">✓</span> Admin console, RBAC basics, audit logging</li>
+          <li><span class="check">✓</span> Connectors framework ready for your tools</li>
+          <li><span class="check">✓</span> <strong>No HQs included</strong> — add from Marketplace (<strong>$500–$25,000</strong> each)</li>
+        </ul>
+        <p style="margin:10px 0 6px"><strong>$10k–$25k</strong> • <span style="color:var(--muted)">Timeline:</span> 1–2 weeks</p>
+        <a class="btn btn-primary" href="https://form.typeform.com/to/k78KP734" target="_blank" rel="noopener">Book a Call</a>
+      </article>
+
+      <article class="card" aria-label="Operator — White‑Glove Custom Build">
+        <h3 style="margin:0 0 6px">Operator — White‑Glove Custom Build</h3>
+        <p style="color:var(--muted); margin:8px 0 12px">Bespoke build with deep integrations, hardening, and SLAs.</p>
+        <ul class="list">
+          <li><span class="check">✓</span> End‑to‑end design & implementation</li>
+          <li><span class="check">✓</span> Private local LLM OS on Mac Studio</li>
+          <li><span class="check">✓</span> Advanced RBAC, audit trails, compliance guardrails</li>
+          <li><span class="check">✓</span> Quarterly reviews, incident response, SLAs</li>
+          <li><span class="check">✓</span> Optional ad services unlock <em>Advertising HQ</em></li>
+        </ul>
+        <p style="margin:10px 0 6px"><strong>$35k–$100k+</strong> • <span style="color:var(--muted)">Timeline:</span> scoped</p>
+        <a class="btn btn-primary" href="https://form.typeform.com/to/k78KP734" target="_blank" rel="noopener">Book a Call</a>
+      </article>
+    </div>
+
+    <div class="card" aria-label="Marketplace — HQs & Modules" style="margin-top:16px">
+      <h3 style="margin:0 0 6px">Marketplace — HQs & Modules</h3>
+      <p style="color:var(--muted); margin:8px 0 12px">Prebuilt & niche HQs that run on your Foundation. Install as‑is or with light customization.</p>
+      <ul class="list">
+        <li><span class="check">✓</span> Pricing per HQ/module: <strong>$500–$25,000</strong></li>
+        <li><span class="check">✓</span> Examples: Dental Intake HQ, Roofing Estimator HQ, E‑com RMA HQ, Voice AI Receptionist</li>
+        <li><span class="check">✓</span> Works on top of Foundation; customization billed separately</li>
+      </ul>
+      <a class="btn btn-primary" href="https://form.typeform.com/to/k78KP734" target="_blank" rel="noopener">See options (Book a Call)</a>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin:0 0 6px">Support & terms</h3>
+      <ul class="list">
+        <li><span class="check">✓</span> Optional support plans (bug fixes, emergency response, quarterly reviews). Out‑of‑scope at <strong>$350/hr</strong> or custom quoted.</li>
+        <li><span class="check">✓</span> Third‑party tools (EHR/CRM, phone, data vendors) are billed by their providers.</li>
+        <li><span class="check">✓</span> Security posture and data residency options available for regulated teams.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========================= FAQ --> ========================= -->
+  <section class="section container">
+    <h2>FAQ</h2>
+    <div class="card">
+      <details>
+        <summary><strong>What do you charge?</strong></summary>
+        <p style="color:var(--muted)">HQ+ projects often start around $10k. Fully custom Operators (installed on Mac Studio) generally range from $35k–$100k+. <span style="color:#A5ACB8">Optional:</span> if you also add our ad services, you’ll unlock the proprietary <em>Advertising HQ</em> on your dashboard.</p>
+      </details>
+      <details>
+        <summary><strong>What happens on the call?</strong></summary>
+        <p style="color:var(--muted)">We learn your numbers and goals. You’ll get a 30–90 day plan with workflows, integrations, a budget, and the first Operator automations to ship.</p>
+      </details>
+      <details>
+        <summary><strong>Do you work with my stack?</strong></summary>
+        <p style="color:var(--muted)">Yes. Local, hybrid, or API‑connected models. The Operator can run offline‑first for privacy or connect to the tools you already use.</p>
+      </details>
+      <details>
+        <summary><strong>How fast can we start?</strong></summary>
+        <p style="color:var(--muted)">Discovery to pilot can be as fast as 2–4 weeks depending on scope.</p>
+      </details>
+      <div style="margin-top:16px"><a class="btn btn-primary" href="https://form.typeform.com/to/k78KP734" target="_blank" rel="noopener" aria-label="Book a call">Book a Call</a></div>
+    </div>
+  </section>
+
+  <!-- ========================= FOOTER ========================= -->
+  <footer class="footer container">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <div class="logo"><span class="badge" aria-hidden="true"></span> OperatorHQ AI</div>
+      <a class="btn btn-primary" href="https://form.typeform.com/to/k78KP734" target="_blank" rel="noopener" aria-label="Book a call">Book a Call</a>
+    </div>
+    <p style="margin-top:12px">© 2025 OperatorHQ AI. All rights reserved.</p>
+    <noscript>JavaScript is not required to use this page. Use the buttons above to book your call.</noscript>
+  </footer>
+
+  <!-- ========================= STICKY CTA (single action) ========================= -->
+  <div class="cta-band" role="region" aria-label="Sticky call to action">
+    <div class="cta-row container">
+      <div style="display:flex; flex-direction:column">
+        <strong style="font-size:14px">Ready to see your plan?</strong>
+        <span style="color:var(--muted); font-size:12px">One step: book a call.</span>
+      </div>
+      <a class="btn btn-primary" href="https://form.typeform.com/to/k78KP734" target="_blank" rel="noopener" aria-label="Book now">Book Now</a>
+    </div>
+  </div>
+</body>
+</html>
